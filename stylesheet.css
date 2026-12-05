@@ -843,6 +843,16 @@ img {
     box-shadow: var(--shadow-md);
 }
 
+/* Circular portrait variant (owner photo) */
+.team-card__image--portrait {
+    width: 14rem;
+    height: 14rem;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+}
+
 .team-card__body {
     text-align: center;
 }
@@ -884,6 +894,11 @@ img {
     .team-card__image {
         width: 41.666667%;
         height: 18rem;
+    }
+
+    .team-card__image--portrait {
+        width: 16rem;
+        height: 16rem;
     }
 
     .team-card__body {
