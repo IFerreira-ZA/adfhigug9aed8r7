@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moov to Move | Movement classes for children aged 2–10</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
     <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body id="top">
@@ -13,13 +16,13 @@
     <nav class="site-nav">
         <div class="site-nav__inner">
             <a href="#top" class="site-logo" aria-label="Moov to Move, home"><img src="assets/logo.jpg" alt="Moov to Move" width="720" height="241"></a>
-            <div class="site-nav__links">
+            <div class="site-nav__links" id="site-nav-links">
                 <a href="#top" class="site-nav__link site-nav__link--home">Home</a>
                 <a href="#programs" class="site-nav__link site-nav__link--programs">Programs</a>
                 <a href="#about" class="site-nav__link site-nav__link--about">About</a>
                 <a href="#contact" class="site-nav__link site-nav__link--contact">Contacts</a>
             </div>
-            <button class="site-nav__menu-button">Menu</button>
+            <button class="site-nav__menu-button" type="button" aria-expanded="false" aria-controls="site-nav-links">Menu</button>
         </div>
     </nav>
 
@@ -200,21 +203,21 @@
                             <div class="contact-item__icon contact-item__icon--pink">⌖</div>
                             <div>
                                 <h4 class="contact-item__label">Visit Us</h4>
-                                <p>LocationHere</p>
+                                <p>38 Viljoen Street<br>Lydenburg, Mpumalanga, 1120<br>South Africa</p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <div class="contact-item__icon contact-item__icon--yellow">☎</div>
                             <div>
                                 <h4 class="contact-item__label">Call Us</h4>
-                                <p>+27 123 4567</p>
+                                <p><a href="tel:+27738934339">073 893 4339</a></p>
                             </div>
                         </div>
                         <div class="contact-item">
                             <div class="contact-item__icon contact-item__icon--cyan">✉</div>
                             <div>
                                 <h4 class="contact-item__label">Email Us</h4>
-                                <p>totally-real-email@yahoo.co.za</p>
+                                <p>Email address coming soon</p>
                             </div>
                         </div>
                     </div>
@@ -222,8 +225,8 @@
 
                 <div class="map-frame">
                     <iframe
-                        title="Map of Lydenburg, Mpumalanga"
-                        src="https://www.google.com/maps?q=Lydenburg%2C%20Mpumalanga%2C%20South%20Africa&amp;output=embed"
+                        title="Map of 38 Viljoen Street, Lydenburg, Mpumalanga"
+                        src="https://www.google.com/maps?q=38%20Viljoen%20Street%2C%20Lydenburg%2C%20Mpumalanga%2C%201120%2C%20South%20Africa&amp;output=embed"
                         class="map-frame__iframe"
                         loading="lazy"
                         allowfullscreen
@@ -237,8 +240,9 @@
     <!-- Footer -->
     <footer class="site-footer">
         <a href="#top" class="site-footer__logo" aria-label="Moov to Move, back to top"><img src="assets/logo.jpg" alt="Moov to Move" width="720" height="241" loading="lazy"></a>
-        <p class="site-footer__copyright">© 2026 Moov to Move. All rights reserved.</p>
-        <p class="site-footer__note">Lorem ipsum dolor sit amet.</p>
+        <p class="site-footer__tagline">We Moov - We learn - We grow</p>
+        <p class="site-footer__company"><strong>SMARTBRAIN LYDENBURG (PTY) LTD</strong> | Registration Number 2025/860108/07 | <a href="tel:+27738934339">073 893 4339</a></p>
+        <p class="site-footer__copyright">© 2026 Moov to Move – Lydenburg &middot; 38 Viljoen Street, Lydenburg, Mpumalanga &middot; <a href="privacy-policy.html">Privacy Policy</a></p>
     </footer>
 
 
@@ -246,6 +250,32 @@
 
     <!-- Carousel Script -->
     <script>
+        // Mobile navigation toggle
+        const nav = document.querySelector('.site-nav');
+        const menuButton = document.querySelector('.site-nav__menu-button');
+        const navLinks = document.querySelector('.site-nav__links');
+
+        if (nav && menuButton && navLinks) {
+            const closeMenu = () => {
+                nav.classList.remove('is-open');
+                menuButton.setAttribute('aria-expanded', 'false');
+            };
+
+            menuButton.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('is-open');
+                menuButton.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            navLinks.querySelectorAll('.site-nav__link').forEach((link) => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.matchMedia('(min-width: 768px)').matches) closeMenu();
+            });
+        }
+
+        // Hero image carousel
         const slides = Array.from(document.querySelectorAll('.slide'));
         const dots = Array.from(document.querySelectorAll('.carousel-dot'));
         const carousel = document.querySelector('.carousel-container');
