@@ -606,27 +606,68 @@ img {
 
 .moov-part--feet .moov-part__list li::before { color: var(--pink-500); }
 
-/* 4. Skills */
+/* 4. Skills: scrolling banner */
+.skills__marquee {
+    overflow: hidden;
+    padding: 0.9rem 0;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow: var(--shadow-md);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.skills__track {
+    display: flex;
+    width: max-content;
+    animation: skills-scroll 32s linear infinite;
+}
+
+.skills__marquee:hover .skills__track { animation-play-state: paused; }
+
 .skills__chips {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    flex-shrink: 0;
+    margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .skill-chip {
-    --chip-bg: var(--cyan-100);
-    padding: 0.3rem 0.75rem;
-    border-radius: 9999px;
-    background: var(--chip-bg);
-    font-size: 0.85rem;
-    font-weight: 700;
+    --dot: var(--cyan-500);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 1.15rem;
+    font-weight: 900;
     color: var(--gray-800);
 }
 
-.skill-chip--pink { --chip-bg: var(--pink-100); }
-.skill-chip--yellow { --chip-bg: var(--yellow-100); }
+.skill-chip::after {
+    content: "\25CF";
+    margin: 0 1.25rem;
+    font-size: 0.8rem;
+    color: var(--dot);
+}
+
+.skill-chip--pink { --dot: var(--pink-500); }
+.skill-chip--yellow { --dot: var(--yellow-500); }
+
+@keyframes skills-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills__marquee {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .skills__track { animation: none; }
+    .skills__chips[aria-hidden="true"] { display: none; }
+}
 
 .skills__more { margin-top: 0.9rem; }
 
@@ -905,6 +946,95 @@ img {
         width: 58.333333%;
         text-align: left;
     }
+}
+
+/* Owner card: photo on the left, name on the right, bio underneath */
+.team-card--owner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding: 1.5rem 1.25rem;
+}
+
+.owner-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.owner-photo {
+    position: relative;
+    flex-shrink: 0;
+    width: 8.5rem;
+    margin: 0.6rem;
+    padding: 0.35rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(135deg, var(--pink-400), var(--yellow-400) 50%, var(--cyan-400));
+    box-shadow: var(--shadow-md);
+}
+
+/* Dotted outer ring */
+.owner-photo::before {
+    content: "";
+    position: absolute;
+    inset: -0.55rem;
+    border: 3px dotted var(--pink-400);
+    border-radius: 2rem;
+    pointer-events: none;
+}
+
+/* Little sun in the corner */
+.owner-photo::after {
+    content: "";
+    position: absolute;
+    top: -0.9rem;
+    right: -0.9rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid #fff;
+    border-radius: 9999px;
+    background: var(--yellow-400);
+    box-shadow: var(--shadow-md);
+}
+
+.owner-photo img {
+    width: 100%;
+    height: auto;
+    border: 3px solid #fff;
+    border-radius: 1.25rem;
+}
+
+.owner-id { min-width: 0; }
+
+.team-card--owner .team-card__badge { margin-bottom: 0.5rem; }
+
+.team-card--owner .team-card__title {
+    margin-bottom: 0;
+    font-size: 1.4rem;
+    line-height: 1.75rem;
+}
+
+.team-card--owner .team-card__text {
+    font-size: 1.05rem;
+    text-align: left;
+}
+
+@media (min-width: 768px) {
+    .team-card--owner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 2rem 2.5rem;
+    }
+
+    .owner-photo { width: 11rem; }
+
+    .team-card--owner .team-card__title {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+
+    .team-card--owner .team-card__text { font-size: 1.125rem; }
 }
 
 /* ==========================================================================

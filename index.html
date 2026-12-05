@@ -157,18 +157,34 @@
         <!-- 4. Skills -->
         <section class="skills" aria-labelledby="skills-title">
             <h3 class="block-title" id="skills-title">Ten skills, built through play</h3>
-            <ul class="skills__chips">
-                    <li class="skill-chip skill-chip--cyan">Gross motor skills</li>
-                    <li class="skill-chip skill-chip--pink">Fine motor skills</li>
-                    <li class="skill-chip skill-chip--yellow">Balance</li>
-                    <li class="skill-chip skill-chip--cyan">Coordination</li>
-                    <li class="skill-chip skill-chip--pink">Ball skills</li>
-                    <li class="skill-chip skill-chip--yellow">Vestibular activities</li>
-                    <li class="skill-chip skill-chip--cyan">Sensory activities</li>
-                    <li class="skill-chip skill-chip--pink">Perceptual skills</li>
-                    <li class="skill-chip skill-chip--yellow">Language skills</li>
-                    <li class="skill-chip skill-chip--cyan">Social skills</li>
-            </ul>
+            <div class="skills__marquee">
+                <div class="skills__track">
+                    <ul class="skills__chips">
+                        <li class="skill-chip skill-chip--cyan">Gross motor skills</li>
+                        <li class="skill-chip skill-chip--pink">Fine motor skills</li>
+                        <li class="skill-chip skill-chip--yellow">Balance</li>
+                        <li class="skill-chip skill-chip--cyan">Coordination</li>
+                        <li class="skill-chip skill-chip--pink">Ball skills</li>
+                        <li class="skill-chip skill-chip--yellow">Vestibular activities</li>
+                        <li class="skill-chip skill-chip--cyan">Sensory activities</li>
+                        <li class="skill-chip skill-chip--pink">Perceptual skills</li>
+                        <li class="skill-chip skill-chip--yellow">Language skills</li>
+                        <li class="skill-chip skill-chip--cyan">Social skills</li>
+                    </ul>
+                    <ul class="skills__chips" aria-hidden="true">
+                        <li class="skill-chip skill-chip--cyan">Gross motor skills</li>
+                        <li class="skill-chip skill-chip--pink">Fine motor skills</li>
+                        <li class="skill-chip skill-chip--yellow">Balance</li>
+                        <li class="skill-chip skill-chip--cyan">Coordination</li>
+                        <li class="skill-chip skill-chip--pink">Ball skills</li>
+                        <li class="skill-chip skill-chip--yellow">Vestibular activities</li>
+                        <li class="skill-chip skill-chip--cyan">Sensory activities</li>
+                        <li class="skill-chip skill-chip--pink">Perceptual skills</li>
+                        <li class="skill-chip skill-chip--yellow">Language skills</li>
+                        <li class="skill-chip skill-chip--cyan">Social skills</li>
+                    </ul>
+                </div>
+            </div>
             <details class="skills__more">
                 <summary>What does each skill mean?</summary>
                 <div class="skills__grid">
@@ -246,19 +262,22 @@
 
         <div class="team__list">
 
-            <article class="team-card team-card--yellow hover-glow">
-                <img
-                    src="assets/owner.png"
-                    alt="Su-Marié van den Berg, owner of Moov to Move"
-                    class="team-card__image team-card__image--portrait"
-                    width="480"
-                    height="480"
-                >
-                <div class="team-card__body">
-                    <span class="team-card__badge">Owner</span>
-                    <h3 class="team-card__title">Su-Marié van den Berg</h3>
-                    <p class="team-card__text">I am a passionate educator with 5 years of experience in early learning and development. I have a genuine love for children and believe in nurturing each child’s unique potential with patience and encouragement. My goal is to create a joyful, supportive classroom where every learner feels seen, valued, and capable.</p>
+            <article class="team-card team-card--yellow team-card--owner hover-glow">
+                <div class="owner-header">
+                    <figure class="owner-photo">
+                        <img
+                            src="assets/owner.jpg"
+                            alt="Su-Marié van den Berg, owner of Moov to Move"
+                            width="600"
+                            height="799"
+                        >
+                    </figure>
+                    <div class="owner-id">
+                        <span class="team-card__badge">Owner</span>
+                        <h3 class="team-card__title">Su-Marié van den Berg</h3>
+                    </div>
                 </div>
+                <p class="team-card__text">I am a passionate educator with 5 years of experience in early learning and development. I have a genuine love for children and believe in nurturing each child’s unique potential with patience and encouragement. My goal is to create a joyful, supportive classroom where every learner feels seen, valued, and capable.</p>
             </article>
 
             <!-- Replace the image source below with teacher or center photo. -->
