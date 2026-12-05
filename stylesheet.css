@@ -201,6 +201,12 @@ img {
     display: grid;
     overflow: hidden;
     background-color: var(--brand-blue-dark);
+    touch-action: pan-y;
+}
+
+.carousel-container img {
+    -webkit-user-drag: none;
+    user-select: none;
 }
 
 .slide {

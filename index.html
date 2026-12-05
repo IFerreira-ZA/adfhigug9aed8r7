@@ -305,6 +305,38 @@
         carousel.addEventListener('focusout', startCarousel);
         startCarousel();
 
+        // Swipe left / right to change slide (touch and pen).
+        // Vertical movement is left to the browser so the page still scrolls.
+        let swipeStartX = 0;
+        let swipeStartY = 0;
+        let swipeTracking = false;
+        const swipeThreshold = 50;
+
+        carousel.addEventListener('pointerdown', (event) => {
+            if (event.pointerType === 'mouse') return;
+            swipeTracking = true;
+            swipeStartX = event.clientX;
+            swipeStartY = event.clientY;
+        });
+
+        carousel.addEventListener('pointerup', (event) => {
+            if (!swipeTracking) return;
+            swipeTracking = false;
+
+            const deltaX = event.clientX - swipeStartX;
+            const deltaY = event.clientY - swipeStartY;
+            if (Math.abs(deltaX) < swipeThreshold || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) return;
+
+            const direction = deltaX < 0 ? 1 : -1; // swipe left = next, swipe right = previous
+            showSlide((currentSlide + direction + slides.length) % slides.length);
+
+            // Give the new slide a fresh 5 seconds before auto-advancing.
+            stopCarousel();
+            startCarousel();
+        });
+
+        carousel.addEventListener('pointercancel', () => { swipeTracking = false; });
+
         // On touch devices, apply the interaction to only the item nearest the
         // middle of the screen, then reset it as the user scrolls past.
         const touchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
